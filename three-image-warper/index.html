@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Three Image Warper</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="panel">
+        <div class="brand">
+          <div class="brand-mark">✦</div>
+          <div>
+            <h1>Image Warper</h1>
+            <p>Upload, warp, align to a reference, export.</p>
+          </div>
+        </div>
+
+        <section class="card">
+          <label class="upload-box" for="imageInput">
+            <input id="imageInput" type="file" accept="image/png,image/jpeg" />
+            <span>Upload JPG / PNG</span>
+            <small id="imageInfo">No image loaded</small>
+          </label>
+        </section>
+
+        <section class="card">
+          <label class="upload-box" for="bgInput">
+            <input id="bgInput" type="file" accept="image/png,image/jpeg" />
+            <span>Background / reference image</span>
+            <small id="bgInfo">Not loaded • preview only • not exported</small>
+          </label>
+          <div class="button-row compact-top">
+            <button id="fitBackground" type="button">Fit background</button>
+            <button id="centerBackground" type="button">Centre background</button>
+            <button id="clearBackground" type="button">Clear background</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Warp tools</h2>
+          <p class="hint">Drag the four yellow corners in the preview. Drag the image body to move it.</p>
+          <div class="button-row">
+            <button id="resetWarp" type="button">Reset corners</button>
+            <button id="centerImage" type="button">Centre</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Manual points</h2>
+          <p class="hint">Add extra draggable control points for local warping. Click <strong>Add point</strong>, then click the image.</p>
+          <div class="button-row">
+            <button id="addPointMode" type="button">Add point</button>
+            <button id="removePoint" type="button">Remove selected</button>
+            <button id="clearPoints" type="button">Clear points</button>
+          </div>
+          <small id="pointInfo" class="inline-info">0 manual points</small>
+        </section>
+
+        <section class="card controls">
+          <h2>Stretch / transform</h2>
+
+          <label>
+            Width stretch
+            <output id="stretchXValue">100%</output>
+            <input id="stretchX" type="range" min="20" max="300" value="100" />
+          </label>
+
+          <label>
+            Height stretch
+            <output id="stretchYValue">100%</output>
+            <input id="stretchY" type="range" min="20" max="300" value="100" />
+          </label>
+
+          <label>
+            Rotation
+            <output id="rotateValue">0°</output>
+            <input id="rotate" type="range" min="-180" max="180" value="0" />
+          </label>
+
+          <label>
+            Preview zoom
+            <output id="zoomValue">100%</output>
+            <input id="zoom" type="range" min="50" max="250" value="100" />
+          </label>
+
+          <label>
+            Image brightness
+            <output id="brightnessValue">100%</output>
+            <input id="brightness" type="range" min="50" max="200" value="100" />
+          </label>
+
+          <div class="button-row">
+            <button id="resetTransform" type="button">Reset transform</button>
+          </div>
+        </section>
+
+        <section class="card controls">
+          <h2>Background controls</h2>
+
+          <label>
+            Background opacity
+            <output id="bgOpacityValue">45%</output>
+            <input id="bgOpacity" type="range" min="0" max="100" value="45" />
+          </label>
+
+          <label>
+            Background scale
+            <output id="bgScaleValue">100%</output>
+            <input id="bgScale" type="range" min="20" max="300" value="100" />
+          </label>
+        </section>
+
+        <section class="card toggles">
+          <h2>Preview</h2>
+          <label class="check"><input id="showGrid" type="checkbox" checked /> Show warp grid</label>
+          <label class="check"><input id="showOutline" type="checkbox" checked /> Show outline</label>
+          <label class="check"><input id="showHandles" type="checkbox" checked /> Show handles / points</label>
+          <label class="check"><input id="showBackground" type="checkbox" checked /> Show background image</label>
+        </section>
+
+        <section class="card export-card">
+          <button id="exportPng" class="primary" type="button">Export PNG</button>
+          <p class="hint">Export hides the editor handles/grid and the reference background, then saves a transparent PNG.</p>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <div class="preview-header">
+          <div>
+            <strong>Preview window</strong>
+            <span id="statusText">Drop an image in, then drag the corners.</span>
+          </div>
+          <div class="kbd">Wheel = zoom • Shift-drag handle = axis lock • Add point = click image</div>
+        </div>
+        <div id="viewport" class="viewport">
+          <canvas id="warpCanvas" aria-label="Image warp preview"></canvas>
+          <div id="emptyState" class="empty-state">
+            <strong>Upload an image to begin</strong>
+            <span>JPG and PNG supported.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js"></script>
+    <script>
+      if (!window.THREE) {
+        document.write('<script src="https://unpkg.com/three@0.150.1/build/three.min.js"><\\/script>');
+      }
+    </script>
+    <script src="./src/main.js"></script>
+  </body>
+</html>
