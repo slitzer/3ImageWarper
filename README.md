@@ -3,6 +3,8 @@
 A lightweight browser-based Three.js tool for uploading an image, warping/stretching it, aligning it against a reference image, and exporting the result as a clean PNG.
 
 This is useful for game asset prep, perspective matching, map/object alignment, sprite adjustment, and general “make this image fit that shape” work.
+<img width="1915" height="912" alt="image" src="https://github.com/user-attachments/assets/93d42951-040e-4c8c-b7dc-4b27d427902c" />
+
 
 ## Features
 
